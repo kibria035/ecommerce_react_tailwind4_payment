@@ -1,0 +1,927 @@
+import React, { useContext, useState } from 'react';
+import { ShopContext } from '../context/ShopContext';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
+
+const OrderPlace = () => {
+
+    const navigate = useNavigate();
+
+    const {
+        cartData,
+        currency,
+        subtotal,
+        totalPrice,
+        delivery_charges,
+
+        billingInfo,
+        setBillingInfo,
+
+        shippingInfo,
+        setShippingInfo,
+
+        paymentMethod,
+        setPaymentMethod,
+
+        billingToggle,
+        setBillingToggle,
+
+        shippingToggle,
+        setShippingToggle,
+
+        paymentToggle,
+        setPaymentToggle,
+
+        placeOrder
+    } = useContext(ShopContext);
+
+    const [cardDetails, setCardDetails] = useState({
+        number: '',
+        holder: '',
+        expiry: '',
+        cvv: ''
+    });
+
+    // Handle billing input
+    const handleBilling = (e) => {
+        setBillingInfo({
+            ...billingInfo,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    // Handle shipping input
+    const handleShipping = (e) => {
+        setShippingInfo({
+            ...shippingInfo,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    // Handle card input
+    const handleCard = (e) => {
+        setCardDetails({
+            ...cardDetails,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    // Place order
+    const handlePlaceOrder = (e) => {
+
+        e.preventDefault();
+
+        // Check cart
+        if (cartData.length === 0) {
+            toast.error('Your cart is empty!');
+            return;
+        }
+
+        // Billing validation
+        if (
+            !billingInfo.name.trim() ||
+            !billingInfo.email.trim() ||
+            !billingInfo.phone.trim()
+        ) {
+            toast.error('Please complete billing information!');
+            setBillingToggle(true);
+            return;
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(billingInfo.email)) {
+            toast.error('Please enter a valid email address!');
+            setBillingToggle(true);
+            return;
+        }
+
+        // Shipping validation
+        if (
+            !shippingInfo.address.trim() ||
+            !shippingInfo.city.trim() ||
+            !shippingInfo.zip.trim()
+        ) {
+            toast.error('Please complete shipping information!');
+            setShippingToggle(true);
+            return;
+        }
+
+        // Dummy card validation
+        if (paymentMethod === 'card') {
+
+            const cardNumber = cardDetails.number.replace(/\s/g, '');
+
+            if (
+                !cardNumber ||
+                !cardDetails.holder.trim() ||
+                !cardDetails.expiry.trim() ||
+                !cardDetails.cvv.trim()
+            ) {
+                toast.error('Please enter all card information!');
+                setPaymentToggle(true);
+                return;
+            }
+
+            if (!/^\d{16}$/.test(cardNumber)) {
+                toast.error('Card number must contain 16 digits!');
+                return;
+            }
+
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardDetails.expiry)) {
+                toast.error('Enter expiry in MM/YY format!');
+                return;
+            }
+
+            if (!/^\d{3,4}$/.test(cardDetails.cvv)) {
+                toast.error('Please enter a valid CVV!');
+                return;
+            }
+
+            // Simulate a declined demo card
+            if (cardNumber === '4000000000000002') {
+                toast.error('Payment failed! Your demo card was declined.');
+                return;
+            }
+
+            // Accept only the demo success card
+            if (cardNumber !== '4242424242424242') {
+                toast.error('Invalid demo card! Please use the test card.');
+                return;
+            }
+        }
+
+        // Create order
+        const result = placeOrder();
+
+        if (result.success) {
+
+            toast.success(result.message, {
+                position: 'top-right',
+                autoClose: 3000
+            });
+
+            navigate('/order');
+
+        } else {
+
+            toast.error(result.message);
+        }
+    };
+
+    return (
+
+        <form
+            onSubmit={handlePlaceOrder}
+            className="max-padd-container py-10"
+        >
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                {/* LEFT SECTION */}
+
+                <div className="lg:col-span-2 space-y-6">
+
+                    {/* Billing Information */}
+
+                    <div className="bg-white border rounded-2xl p-5 shadow-sm">
+
+                        <div
+                            onClick={() => setBillingToggle(!billingToggle)}
+                            className="flex justify-between items-center cursor-pointer mb-4"
+                        >
+                            <h2 className="text-xl font-bold">
+                                Billing Information
+                            </h2>
+
+                            <span>{billingToggle ? '⌃' : '⌄'}</span>
+                        </div>
+
+                        {billingToggle && (
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-gray-100 p-4 rounded-xl">
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    placeholder="Enter Name"
+                                    value={billingInfo.name}
+                                    onChange={handleBilling}
+                                    className="w-full p-3 border rounded-lg outline-none"
+                                />
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    placeholder="Enter Email"
+                                    value={billingInfo.email}
+                                    onChange={handleBilling}
+                                    className="w-full p-3 border rounded-lg outline-none"
+                                />
+
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    placeholder="Enter Phone"
+                                    value={billingInfo.phone}
+                                    onChange={handleBilling}
+                                    className="w-full md:col-span-2 p-3 border rounded-lg outline-none"
+                                />
+
+                            </div>
+                        )}
+
+                    </div>
+
+                    {/* Shipping Information */}
+
+                    <div className="bg-white border rounded-2xl p-5 shadow-sm">
+
+                        <div
+                            onClick={() => setShippingToggle(!shippingToggle)}
+                            className="flex justify-between items-center cursor-pointer mb-4"
+                        >
+                            <h2 className="text-xl font-bold">
+                                Shipping Information
+                            </h2>
+
+                            <span>{shippingToggle ? '⌃' : '⌄'}</span>
+                        </div>
+
+                        {shippingToggle && (
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-gray-100 p-4 rounded-xl">
+
+                                <input
+                                    type="text"
+                                    name="address"
+                                    placeholder="Enter Address"
+                                    value={shippingInfo.address}
+                                    onChange={handleShipping}
+                                    className="w-full md:col-span-2 p-3 border rounded-lg outline-none"
+                                />
+
+                                <input
+                                    type="text"
+                                    name="city"
+                                    placeholder="Enter City"
+                                    value={shippingInfo.city}
+                                    onChange={handleShipping}
+                                    className="w-full p-3 border rounded-lg outline-none"
+                                />
+
+                                <input
+                                    type="text"
+                                    name="zip"
+                                    placeholder="Enter Zip Code"
+                                    value={shippingInfo.zip}
+                                    onChange={handleShipping}
+                                    className="w-full p-3 border rounded-lg outline-none"
+                                />
+
+                            </div>
+                        )}
+
+                    </div>
+
+                    {/* Payment Method */}
+
+                    <div className="bg-white border rounded-2xl p-5 shadow-sm">
+
+                        <div
+                            onClick={() => setPaymentToggle(!paymentToggle)}
+                            className="flex justify-between items-center cursor-pointer mb-5"
+                        >
+                            <h2 className="text-xl font-bold">
+                                Payment Method
+                            </h2>
+
+                            <span>{paymentToggle ? '⌃' : '⌄'}</span>
+                        </div>
+
+                        {paymentToggle && (
+
+                            <div className="space-y-4">
+
+                                {/* Cash on Delivery */}
+
+                                <label className="flex items-center gap-3 cursor-pointer">
+
+                                    <input
+                                        type="radio"
+                                        name="payment"
+                                        value="cod"
+                                        checked={paymentMethod === 'cod'}
+                                        onChange={() => setPaymentMethod('cod')}
+                                    />
+
+                                    Cash on Delivery
+
+                                </label>
+
+                                {/* Debit Card */}
+
+                                <label className="flex items-center gap-3 cursor-pointer">
+
+                                    <input
+                                        type="radio"
+                                        name="payment"
+                                        value="card"
+                                        checked={paymentMethod === 'card'}
+                                        onChange={() => setPaymentMethod('card')}
+                                    />
+
+                                    Debit Card
+
+                                </label>
+
+                                {/* Dummy Card Form */}
+
+                                {paymentMethod === 'card' && (
+
+                                    <div className="bg-gray-100 p-4 rounded-xl grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                                        <input
+                                            type="text"
+                                            name="number"
+                                            placeholder="Card Number"
+                                            maxLength={16}
+                                            value={cardDetails.number}
+                                            onChange={handleCard}
+                                            className="p-3 border rounded-lg outline-none"
+                                        />
+
+                                        <input
+                                            type="text"
+                                            name="holder"
+                                            placeholder="Card Holder Name"
+                                            value={cardDetails.holder}
+                                            onChange={handleCard}
+                                            className="p-3 border rounded-lg outline-none"
+                                        />
+
+                                        <input
+                                            type="text"
+                                            name="expiry"
+                                            placeholder="MM/YY"
+                                            maxLength={5}
+                                            value={cardDetails.expiry}
+                                            onChange={handleCard}
+                                            className="p-3 border rounded-lg outline-none"
+                                        />
+
+                                        <input
+                                            type="password"
+                                            name="cvv"
+                                            placeholder="CVV"
+                                            maxLength={4}
+                                            value={cardDetails.cvv}
+                                            onChange={handleCard}
+                                            className="p-3 border rounded-lg outline-none"
+                                        />
+
+                                        <div className="md:col-span-2 text-sm text-gray-500">
+
+                                            <p className="font-semibold">
+                                                Demo Card Details
+                                            </p>
+
+                                            <p>Number: 4242424242424242</p>
+                                            <p>Holder: TEST USER</p>
+                                            <p>Expiry: 12/29</p>
+                                            <p>CVV: 123</p>
+
+                                            <p className="mt-2">
+                                                Declined test card: 4000000000000002
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+                                )}
+
+                            </div>
+                        )}
+
+                    </div>
+
+                </div>
+
+                {/* RIGHT SECTION - ORDER SUMMARY */}
+
+                <div className="lg:col-span-1">
+
+                    <div className="bg-white border rounded-2xl p-5 shadow-sm sticky top-24">
+
+                        <h2 className="text-xl font-bold mb-5">
+                            Order Summary
+                        </h2>
+
+                        {/* Products */}
+
+                        <div className="space-y-4">
+
+                            {cartData.map((item, index) => (
+
+                                <div
+                                    key={`${item._id}-${item.color}-${item.size}-${index}`}
+                                    className="flex gap-3 items-center border-b pb-4"
+                                >
+
+                                    <img
+                                        src={item.image || item.images?.[0]}
+                                        alt={item.name || item.title}
+                                        className="w-20 h-20 object-contain bg-gray-100 rounded-lg"
+                                    />
+
+                                    <div className="flex-1">
+
+                                        <h3 className="font-semibold text-sm">
+                                            {item.name || item.title}
+                                        </h3>
+
+                                        <p className="text-sm text-gray-500">
+                                            {item.color} / {item.size}
+                                        </p>
+
+                                        <p className="text-sm">
+                                            {currency}{item.price} × {item.quantity}
+                                        </p>
+
+                                    </div>
+
+                                    <p className="font-semibold text-sm">
+                                        {currency}{(item.price * item.quantity).toFixed(2)}
+                                    </p>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                        {/* Price Summary */}
+
+                        <div className="space-y-3 mt-5">
+
+                            <div className="flex justify-between">
+                                <span>Subtotal:</span>
+                                <span>{currency}{subtotal.toFixed(2)}</span>
+                            </div>
+
+                            <div className="flex justify-between">
+                                <span>Shipping Fee:</span>
+                                <span>{currency}{delivery_charges.toFixed(2)}</span>
+                            </div>
+
+                            <div className="border-t pt-4 flex justify-between font-bold text-lg">
+                                <span>Total:</span>
+                                <span>{currency}{totalPrice.toFixed(2)}</span>
+                            </div>
+
+                        </div>
+
+                        {/* Place Order Button */}
+
+                        <button
+                            type="submit"
+                            disabled={cartData.length === 0}
+                            className="w-full mt-6 bg-red-500 hover:bg-red-600 disabled:bg-gray-400 text-white font-bold py-3 rounded-xl transition"
+                        >
+                            Place Order
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+    );
+};
+
+export default OrderPlace;
+import React, { useContext } from 'react';
+import { ShopContext } from '../context/ShopContext';
+import { Navigate } from 'react-router-dom';
+
+const OrderPlace = () => {
+
+    const {
+        cartData,
+        currency,
+        subtotal,
+        delivery_charges,
+        totalPrice,
+        billingInfo,
+        setBillingInfo,
+        shippingInfo,
+        setShippingInfo
+    } = useContext(ShopContext);
+
+    // Debug cart data
+    console.log('Cart Data:', cartData);
+    console.log('Cart Items:', cartData.length);
+
+    // Redirect only when cart is genuinely empty
+    if (!cartData || cartData.length === 0) {
+        return <Navigate to="/cart" replace />;
+    }
+
+    return (
+        <div className="max-padd-container py-10">
+
+            <h1 className="text-3xl font-bold mb-6">
+                Order Place
+            </h1>
+
+            {/* Show all cart products */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <div>
+                    <h2 className="text-xl font-semibold mb-5">
+                        Your Order Items
+                    </h2>
+
+                    {cartData.map((item, index) => (
+                        <div
+                            key={`${item._id}-${item.color}-${item.size}-${index}`}
+                            className="flex gap-4 items-center border-b py-4"
+                        >
+                            <img
+                                src={item.image || item.images?.[0]}
+                                alt={item.name || item.title}
+                                className="w-20 h-20 object-cover rounded-lg"
+                            />
+
+                            <div className="flex-1">
+                                <h3 className="font-semibold">
+                                    {item.name || item.title}
+                                </h3>
+
+                                <p className="text-gray-500 text-sm">
+                                    Color: {item.color}
+                                </p>
+
+                                <p className="text-gray-500 text-sm">
+                                    Size: {item.size}
+                                </p>
+
+                                <p className="text-gray-500 text-sm">
+                                    Quantity: {item.quantity}
+                                </p>
+                            </div>
+
+                            <p className="font-semibold">
+                                {currency}
+                                {(Number(item.price) * item.quantity).toFixed(2)}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Order Summary */}
+                <div className="border rounded-xl p-6 h-fit">
+
+                    <h2 className="text-xl font-semibold mb-5">
+                        Order Summary
+                    </h2>
+
+                    <div className="flex justify-between mb-3">
+                        <span>Subtotal</span>
+                        <span>
+                            {currency}{subtotal.toFixed(2)}
+                        </span>
+                    </div>
+
+                    <div className="flex justify-between mb-3">
+                        <span>Delivery Charge</span>
+                        <span>
+                            {delivery_charges === 0
+                                ? 'Free'
+                                : `${currency}${delivery_charges.toFixed(2)}`}
+                        </span>
+                    </div>
+
+                    <hr className="my-4" />
+
+                    <div className="flex justify-between font-bold text-lg">
+                        <span>Total</span>
+                        <span>
+                            {currency}{totalPrice.toFixed(2)}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    );
+};
+
+export default OrderPlace;
+import React, { createContext, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { products } from '../assets/data';
+
+export const ShopContext = createContext();
+
+const ShopContextProvider = ({ children }) => {
+
+  const navigate = useNavigate();
+
+  const [search, setSearch] = useState('');
+  const [cartItems, setCartItems] = useState({});
+
+  const [billingToggle, setBillingToggle] = useState(true);
+  const [shippingToggle, setShippingToggle] = useState(true);
+  const [paymentToggle, setPaymentToggle] = useState(true);
+
+  const [paymentMethod, setPaymentMethod] = useState('cod');
+
+  const [billingInfo, setBillingInfo] = useState({
+    name: '',
+    email: '',
+    phone: ''
+  });
+
+  const [shippingInfo, setShippingInfo] = useState({
+    address: '',
+    city: '',
+    zip: ''
+  });
+
+  const [order, setOrder] = useState(null);
+
+  const currency = '$';
+
+  // Calculate cart amount
+  const getCartAmount = () => {
+
+    let totalAmount = 0;
+
+    for (const itemId in cartItems) {
+
+      const itemInfo = products.find(
+        product => product._id === itemId
+      );
+
+      if (!itemInfo) continue;
+
+      for (const color in cartItems[itemId]) {
+
+        for (const size in cartItems[itemId][color]) {
+
+          const quantity = cartItems[itemId][color][size];
+
+          totalAmount += Number(itemInfo.price) * quantity;
+        }
+      }
+    }
+
+    return totalAmount;
+  };
+
+  // Cart products
+  const cartData = products.flatMap(product => {
+
+    const variants = cartItems[product._id];
+
+    if (!variants) return [];
+
+    return Object.entries(variants).flatMap(([color, sizes]) => {
+
+      return Object.entries(sizes).map(([size, quantity]) => ({
+        ...product,
+        color,
+        size,
+        quantity
+      }));
+
+    }).filter(item => item.quantity > 0);
+
+  });
+
+  // Subtotal
+  const subtotal = getCartAmount();
+
+  // Delivery charge
+  // Free delivery over $500
+  const delivery_charges =
+    subtotal === 0 || subtotal >= 500 ? 0 : 10;
+
+  // Total price
+  const totalPrice = subtotal + delivery_charges;
+
+  // Add to cart
+  const addToCart = (itemId, color, size) => {
+
+    if (!color || !size) {
+      return false;
+    }
+
+    const updatedCart = { ...cartItems };
+
+    if (!updatedCart[itemId]) {
+      updatedCart[itemId] = {};
+    }
+
+    if (!updatedCart[itemId][color]) {
+      updatedCart[itemId][color] = {};
+    }
+
+    updatedCart[itemId][color][size] =
+      (updatedCart[itemId][color][size] || 0) + 1;
+
+    setCartItems(updatedCart);
+
+    return true;
+  };
+
+  // Cart count
+  const getCartCount = () => {
+
+    let totalCount = 0;
+
+    for (const itemId in cartItems) {
+
+      for (const color in cartItems[itemId]) {
+
+        for (const size in cartItems[itemId][color]) {
+
+          totalCount += cartItems[itemId][color][size];
+        }
+      }
+    }
+
+    return totalCount;
+  };
+
+  // Update quantity
+  const updateQuantity = (itemId, color, size, quantity) => {
+
+    const updatedCart = { ...cartItems };
+
+    if (!updatedCart[itemId]?.[color]?.[size]) return;
+
+    if (quantity <= 0) {
+
+      delete updatedCart[itemId][color][size];
+
+      if (Object.keys(updatedCart[itemId][color]).length === 0) {
+        delete updatedCart[itemId][color];
+      }
+
+      if (Object.keys(updatedCart[itemId]).length === 0) {
+        delete updatedCart[itemId];
+      }
+
+    } else {
+
+      updatedCart[itemId][color][size] = quantity;
+    }
+
+    setCartItems(updatedCart);
+  };
+
+  // Place order
+  const placeOrder = () => {
+
+    // Check empty cart
+    if (cartData.length === 0) {
+
+      return {
+        success: false,
+        message: 'Your shopping cart is empty!'
+      };
+    }
+
+    // Validate billing information
+    if (
+      !billingInfo.name.trim() ||
+      !billingInfo.email.trim() ||
+      !billingInfo.phone.trim()
+    ) {
+      return {
+        success: false,
+        message: 'Please complete your billing information.'
+      };
+    }
+
+    // Validate shipping information
+    if (
+      !shippingInfo.address.trim() ||
+      !shippingInfo.city.trim() ||
+      !shippingInfo.zip.trim()
+    ) {
+      return {
+        success: false,
+        message: 'Please complete your shipping information.'
+      };
+    }
+
+    // Create order
+    const newOrder = {
+
+      orderNumber: Math.floor(
+        100000 + Math.random() * 900000
+      ),
+
+      paymentMethod: paymentMethod === 'cod'
+        ? 'CASH ON DELIVERY'
+        : 'CARD',
+
+      billingInformation: { ...billingInfo },
+
+      shippingInformation: { ...shippingInfo },
+
+      products: cartData.map(item => ({
+        ...item
+      })),
+
+      subtotal: subtotal,
+
+      shippingFee: delivery_charges,
+
+      totalPrice: totalPrice,
+
+      orderDate: new Date().toISOString(),
+
+      status: paymentMethod === 'cod'
+        ? 'Pending'
+        : 'Paid'
+    };
+
+    // Save order
+    setOrder(newOrder);
+
+    // Clear cart only after order is created
+    setCartItems({});
+
+    return {
+      success: true,
+      message: 'Your order has been placed successfully!',
+      order: newOrder
+    };
+  };
+
+  // Context values
+  const value = {
+
+    navigate,
+
+    products,
+
+    search,
+    setSearch,
+
+    currency,
+
+    delivery_charges,
+
+    cartItems,
+    setCartItems,
+
+    addToCart,
+    getCartCount,
+    updateQuantity,
+    getCartAmount,
+
+    cartData,
+    subtotal,
+    totalPrice,
+
+    billingToggle,
+    setBillingToggle,
+
+    shippingToggle,
+    setShippingToggle,
+
+    paymentToggle,
+    setPaymentToggle,
+
+    billingInfo,
+    setBillingInfo,
+
+    shippingInfo,
+    setShippingInfo,
+
+    paymentMethod,
+    setPaymentMethod,
+
+    order,
+    setOrder,
+
+    placeOrder
+  };
+
+  return (
+    <ShopContext.Provider value={value}>
+      {children}
+    </ShopContext.Provider>
+  );
+};
+
+export default ShopContextProvider;

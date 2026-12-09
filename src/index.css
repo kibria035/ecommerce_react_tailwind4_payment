@@ -1,0 +1,55 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-outfit-cyan: #49c0c9;
+  --color-outfit-light: #bce8ed;
+  --color-outfit-text: #41474b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+/* Swiper pagination */
+.product-swiper {
+    padding-bottom: 38px !important;
+}
+
+.product-swiper .swiper-pagination {
+    bottom: 0 !important;
+}
+
+.product-swiper .swiper-pagination-bullet {
+    width: 7px;
+    height: 7px;
+    background: #c5d0d2;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.product-swiper .swiper-pagination-bullet-active {
+    width: 8px;
+    height: 8px;
+    background: #49c0c9;
+}
+
+/* Smooth image transitions */
+img {
+    display: block;
+}
+
