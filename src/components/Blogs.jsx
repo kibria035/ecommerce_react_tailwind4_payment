@@ -11,7 +11,6 @@ const Blogs = () => {
         >
 
             <div className="mx-auto max-w-[1440px]">
-
                 {/* Heading */}
                 <div className="mb-8">
 
@@ -20,6 +19,7 @@ const Blogs = () => {
                     </h2>
 
                     <p className="mt-3 max-w-[360px] text-[13px] leading-[18px] text-[#858585]">
+
                         Discover the best deals on top-quality products,
                         Crafted to elevate your everyday experience.
                     </p>

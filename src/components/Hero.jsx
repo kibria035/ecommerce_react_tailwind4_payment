@@ -19,7 +19,7 @@ const Hero = () => {
         <>
             <section
                 id="home"
-                className="relative min-h-[650px] w-full overflow-hidden bg-[#bce8ed] sm:min-h-[700px] lg:min-h-[calc(100vh-68px)]"
+                className="relative min-h-[500px] w-full overflow-hidden bg-[#bce8ed] sm:min-h-[700px] lg:min-h-[calc(100vh-68px)]"
             >
 
                 {/* Background Image */}
@@ -76,7 +76,7 @@ const Hero = () => {
 
 
                     {/* Hero Content */}
-                    <div className="absolute bottom-9 left-5 right-5 max-w-[690px] sm:bottom-12 sm:left-8 sm:right-8 md:bottom-10 md:left-10 md:right-auto lg:bottom-[35px]">
+                    <div className="absolute bottom-9 left-5 right-5 max-w-[690px] sm:bottom-12 sm:left-8 sm:right-8 md:bottom-10 md:left-10 md:right-auto lg:bottom-[100px]">
 
                         {/* Subtitle */}
                         <div className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wide text-[#64bdc3] sm:text-[14px] md:text-[15px]">

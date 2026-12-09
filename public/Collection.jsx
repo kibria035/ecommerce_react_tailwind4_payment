@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { products } from "../assets/data";
+import Breadcrums from "../components/Breadcrums";
 
 const PRODUCTS_PER_PAGE = 10;
 
@@ -121,6 +122,13 @@ const Collection = () => {
             id="collection"
             className="min-h-screen w-full bg-[#f0f9fb] px-4 py-6 sm:px-6 lg:px-8"
         >
+
+            <Breadcrums
+                paths={[
+                    { name: "Collection", link: "/collection" }
+                ]}
+                title={products.name}
+            />
             <div className="mx-auto max-w-[1500px]">
 
                 {/* Mobile Filter Button */}
@@ -450,8 +458,8 @@ const Collection = () => {
                                         key={page}
                                         onClick={() => goToPage(page)}
                                         className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition ${currentPage === page
-                                                ? "bg-[#414141] text-white"
-                                                : "bg-white text-[#41474b] hover:bg-[#49c0c9] hover:text-white"
+                                            ? "bg-[#414141] text-white"
+                                            : "bg-white text-[#41474b] hover:bg-[#49c0c9] hover:text-white"
                                             }`}
                                     >
                                         {page}

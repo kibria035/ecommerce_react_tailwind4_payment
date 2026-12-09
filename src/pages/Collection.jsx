@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { products } from "../assets/data";
+import Breadcrums from "../components/Breadcrums";
 
 const PRODUCTS_PER_PAGE = 10;
 
@@ -121,6 +122,13 @@ const Collection = () => {
             id="collection"
             className="min-h-screen w-full bg-[#f0f9fb] px-4 py-6 sm:px-6 lg:px-8"
         >
+
+            <Breadcrums
+                paths={[
+                    { name: "Collection", link: "/collection" }
+                ]}
+                title={products.name}
+            />
             <div className="mx-auto max-w-[1500px]">
 
                 {/* Mobile Filter Button */}
@@ -337,6 +345,7 @@ const Collection = () => {
 
                         </div>
 
+
                         {/* Product Grid */}
                         {displayedProducts.length > 0 ? (
 
@@ -344,40 +353,57 @@ const Collection = () => {
 
                                 {displayedProducts.map((product) => (
 
-                                    <Link
-                                        to={`/product/${product._id}`}
+                                    <div
                                         key={product._id}
-                                        className="group min-w-0 overflow-hidden rounded-xl bg-white shadow-[0_5px_18px_rgba(0,0,0,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                                        className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#49c0c9]/40 hover:shadow-[0_15px_35px_rgba(4,71,76,0.12)]"
                                     >
 
-                                        {/* Image */}
-                                        <div className="h-[180px] overflow-hidden rounded-t-xl bg-[#d3d3d5] sm:h-[205px] md:h-[220px]">
+                                        {/* Product Image */}
+                                        <Link
+                                            to={`/product/${product._id}`}
+                                            onClick={() => window.scrollTo({
+                                                top: 0,
+                                                behavior: "smooth"
+                                            })}
+                                            className="relative block overflow-hidden bg-[#f0f8f8] p-3 sm:p-4"
+                                        >
+                                            <div className="flex h-[170px] items-center justify-center sm:h-[205px] md:h-[220px]">
+                                                <img
+                                                    src={
+                                                        Array.isArray(product.image)
+                                                            ? product.image[0]
+                                                            : product.image
+                                                    }
+                                                    alt={product.name}
+                                                    loading="lazy"
+                                                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-110"
+                                                />
+                                            </div>
 
-                                            <img
-                                                src={product.image?.[0]}
-                                                alt={product.name}
-                                                loading="lazy"
-                                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                            />
-
-                                        </div>
+                                            {/* Category Badge */}
+                                            <span className="absolute left-3 top-3 max-w-[80%] truncate rounded-full bg-white px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[#04474c] shadow-sm sm:text-[10px]">
+                                                {product.category}
+                                            </span>
+                                        </Link>
 
                                         {/* Product Information */}
-                                        <div className="p-2.5">
+                                        <div className="flex flex-1 flex-col p-3 sm:p-4">
 
-                                            <h3 className="truncate text-[12px] font-semibold text-[#41474b] sm:text-sm">
+                                            {/* Product Name */}
+                                            <h3 className="line-clamp-1 text-[12px] font-bold text-[#202b35] transition-colors duration-300 group-hover:text-[#04474c] sm:text-sm">
                                                 {product.name}
                                             </h3>
 
-                                            <div className="mt-2 flex items-center justify-between gap-1">
+                                            {/* Price and Rating */}
+                                            <div className="mt-3 flex items-center justify-between gap-1 border-b border-gray-100 pb-3">
 
-                                                <p className="text-sm font-bold text-[#414141]">
+                                                <p className="text-sm font-extrabold text-[#04474c] sm:text-base">
                                                     ${Number(product.price).toFixed(2)}
                                                 </p>
 
-                                                <div className="flex shrink-0 items-center gap-1 text-xs font-medium text-[#41474b]">
+                                                <div className="flex shrink-0 items-center gap-1 rounded-full bg-[#e5f6f7] px-2 py-1 text-[10px] font-semibold text-[#04474c] sm:text-xs">
                                                     <Star
-                                                        size={15}
+                                                        size={13}
                                                         fill="#49c0c9"
                                                         stroke="#49c0c9"
                                                     />
@@ -386,20 +412,31 @@ const Collection = () => {
 
                                             </div>
 
-                                            <p className="mt-2 line-clamp-2 min-h-[34px] text-xs leading-[17px] text-[#858585]">
+                                            {/* Description */}
+                                            <p className="mt-3 line-clamp-2 min-h-[34px] text-[11px] leading-[17px] text-gray-500 sm:text-xs">
                                                 {product.description}
                                             </p>
 
-                                        </div>
+                                            {/* View Details Button */}
+                                            <Link
+                                                to={`/product/${product._id}`}
+                                                onClick={() => window.scrollTo({
+                                                    top: 0,
+                                                    behavior: "smooth"
+                                                })}
+                                                className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-[#04474c] px-2 py-2.5 text-[11px] font-semibold text-white transition-all duration-300 hover:bg-[#49c0c9] hover:shadow-md sm:py-3 sm:text-xs"
+                                            >
+                                                View Details
+                                            </Link>
 
-                                    </Link>
+                                        </div>
+                                    </div>
 
                                 ))}
 
                             </div>
 
                         ) : (
-
                             /* Empty State */
                             <div className="flex min-h-[350px] flex-col items-center justify-center rounded-xl bg-white p-6 text-center">
 
@@ -422,7 +459,6 @@ const Collection = () => {
                                 </button>
 
                             </div>
-
                         )}
 
 
@@ -450,8 +486,8 @@ const Collection = () => {
                                         key={page}
                                         onClick={() => goToPage(page)}
                                         className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium transition ${currentPage === page
-                                                ? "bg-[#414141] text-white"
-                                                : "bg-white text-[#41474b] hover:bg-[#49c0c9] hover:text-white"
+                                            ? "bg-[#414141] text-white"
+                                            : "bg-white text-[#41474b] hover:bg-[#49c0c9] hover:text-white"
                                             }`}
                                     >
                                         {page}

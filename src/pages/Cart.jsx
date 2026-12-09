@@ -280,10 +280,12 @@ const Cart = () => {
                         </div>
 
                         {/* Proceed to Order Place */}
-                        <Link to="/place-order">
-                            <button onClick={() => navigate('/place-order')}>
-                                Proceed to CheckOut
-                            </button>
+                        <Link
+                            to="/place-order"
+                            className="w-full flex items-center justify-center gap-2 bg-[#04474c] text-white py-3.5 px-6 rounded-xl font-semibold text-sm hover:bg-[#49c0c9] hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                        >
+                            Proceed to Checkout
+                            <ArrowRight size={18} />
                         </Link>
 
                         {/* Trust Information */}

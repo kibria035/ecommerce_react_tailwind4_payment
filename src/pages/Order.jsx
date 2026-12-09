@@ -162,12 +162,11 @@ const Order = () => {
             {/* BUTTONS */}
             <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                    to="/myorders"
-                    className="rounded-full bg-black px-8 py-3 text-white transition hover:bg-gray-700"
+                    to="/order-tracking"
+                    className="inline-flex items-center justify-center rounded-full bg-[#04474c] px-8 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#49c0c9] hover:shadow-lg"
                 >
                     Order Tracking
                 </Link>
-
                 <Link
                     to="/product"
                     className="rounded-full bg-[#49c0c9] px-8 py-3 text-white transition hover:bg-[#35aeb7]"

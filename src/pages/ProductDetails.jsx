@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 
 import { ShopContext } from "../context/ShopContext";
+import Breadcrums from "../components/Breadcrums";
+import RelatedProducts from "../components/RelatedProducts";
 
 const ProductDetails = () => {
     const { id } = useParams();
@@ -34,9 +36,7 @@ const ProductDetails = () => {
     if (!product) {
         return (
             <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#f0f9fb] px-5 text-center">
-                <h2 className="text-2xl font-bold text-[#41474b]">
-                    Product Not Found
-                </h2>
+
 
                 <p className="mt-2 text-sm text-[#858585]">
                     Sorry, this product is not available.
@@ -48,6 +48,7 @@ const ProductDetails = () => {
                 >
                     Back To Collection
                 </Link>
+
             </div>
         );
     }
@@ -134,17 +135,26 @@ const ProductDetails = () => {
     ];
 
     return (
-        <section className="min-h-screen bg-white px-4 py-8 sm:px-6 lg:px-10">
+        <section className="min-h-screen bg-[#f0f9fb] px-4 py-8 sm:px-6 lg:px-10">
             <div className="mx-auto max-w-[1400px]">
 
                 {/* Back Button */}
                 <Link
                     to="/collection"
-                    className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-[#858585] hover:text-[#49c0c9]"
+                    className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-[#858585] hover:text-[#49c0c9] transition"
                 >
                     <ArrowLeft size={17} />
                     Back To Collection
                 </Link>
+
+                {/* Breadcrumb */}
+                <Breadcrums
+                    paths={[
+
+                        { name: "Collection", link: "/collection" },
+                    ]}
+                    title={product.name}
+                />
 
                 {/* Product Main Section */}
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
@@ -160,8 +170,8 @@ const ProductDetails = () => {
                                     key={index}
                                     onClick={() => setSelectedImage(index)}
                                     className={`h-[75px] w-[65px] shrink-0 overflow-hidden rounded-lg border-2 ${selectedImage === index
-                                            ? "border-[#49c0c9]"
-                                            : "border-transparent"
+                                        ? "border-[#49c0c9]"
+                                        : "border-transparent"
                                         }`}
                                 >
                                     <img
@@ -258,8 +268,8 @@ const ProductDetails = () => {
                                             title={colorName}
                                             aria-label={`Select ${colorName}`}
                                             className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition ${getColorName(selectedColor) === colorName
-                                                    ? "scale-110 border-[#49c0c9]"
-                                                    : "border-gray-200 hover:border-[#49c0c9]"
+                                                ? "scale-110 border-[#49c0c9]"
+                                                : "border-gray-200 hover:border-[#49c0c9]"
                                                 }`}
                                         >
                                             <span
@@ -285,14 +295,15 @@ const ProductDetails = () => {
                             </div>
                         </div>
 
+
                         {/* Select Size */}
                         <div className="mt-6">
                             <div className="mb-3 flex items-center justify-between">
-                                <h3 className="text-sm font-semibold text-[#414141]">
+                                <h3 className="text-sm font-semibold text-[#202b35]">
                                     Select Size
                                 </h3>
 
-                                <span className="text-xs text-[#49c0c9]">
+                                <span className="text-xs font-medium text-[#04474c]">
                                     {selectedSize
                                         ? `Selected: ${selectedSize}`
                                         : "Choose a size"}
@@ -305,9 +316,9 @@ const ProductDetails = () => {
                                         type="button"
                                         key={size}
                                         onClick={() => setSelectedSize(size)}
-                                        className={`flex h-10 min-w-12 items-center justify-center rounded-md border px-4 text-sm font-medium transition ${selectedSize === size
-                                                ? "border-[#49c0c9] bg-[#49c0c9] text-white"
-                                                : "border-transparent bg-[#f0f9fb] text-[#41474b] hover:border-[#49c0c9]"
+                                        className={`flex h-10 min-w-12 items-center justify-center rounded-md border px-4 text-sm font-medium transition-all duration-300 ${selectedSize === size
+                                            ? "border-[#04474c] bg-[#04474c] text-white shadow-md"
+                                            : "border-[#dcebed] bg-[#e5f6f7] text-[#202b35] hover:border-[#49c0c9] hover:bg-[#49c0c9] hover:text-white"
                                             }`}
                                     >
                                         {size}
@@ -315,6 +326,8 @@ const ProductDetails = () => {
                                 ))}
                             </div>
                         </div>
+
+
 
                         {/* Add To Cart and Wishlist */}
                         <div className="mt-7 flex gap-3">
@@ -332,8 +345,8 @@ const ProductDetails = () => {
                                 onClick={() => setIsFavorite(!isFavorite)}
                                 aria-label="Add to wishlist"
                                 className={`flex h-12 w-14 items-center justify-center rounded-lg transition ${isFavorite
-                                        ? "bg-[#49c0c9] text-white"
-                                        : "bg-[#f0f9fb] text-[#41474b] hover:bg-[#dff4f6]"
+                                    ? "bg-[#49c0c9] text-white"
+                                    : "bg-[#f0f9fb] text-[#41474b] hover:bg-[#dff4f6]"
                                     }`}
                             >
                                 <Heart
@@ -383,8 +396,8 @@ const ProductDetails = () => {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`shrink-0 border-b-2 px-5 py-4 text-sm font-medium transition ${activeTab === tab.id
-                                        ? "border-[#49c0c9] text-[#41474b]"
-                                        : "border-transparent text-[#858585] hover:text-[#49c0c9]"
+                                    ? "border-[#49c0c9] text-[#41474b]"
+                                    : "border-transparent text-[#858585] hover:text-[#49c0c9]"
                                     }`}
                             >
                                 {tab.label}
@@ -466,6 +479,10 @@ const ProductDetails = () => {
                         )}
                     </div>
                 </div>
+
+
+                <RelatedProducts category={product.category} />
+
             </div>
         </section>
     );

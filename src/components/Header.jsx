@@ -25,7 +25,7 @@ const Header = () => {
         { name: "Home", href: "/" },
         { name: "Collection", href: "/collection" },
         { name: "Testimonials", href: "/testimonials" },
-        { name: "Blogs", href: "/blogs" },
+        { name: "Blog", href: "/blog" },
         { name: "Contact", href: "/contact" },
     ];
 
@@ -65,13 +65,10 @@ const Header = () => {
                 <nav className="relative mx-auto flex h-[68px] max-w-[1440px] items-center justify-between">
 
                     {/* LOGO */}
-                    <Link
-                        to="/"
-                        onClick={handleClick}
-                        className="shrink-0 text-[25px] font-bold tracking-tight text-[#414141] sm:text-[27px]"
-                    >
-                        Outfit<span className="text-[#49c0c9]">ro</span>
+                    <Link to="/" className="inline-block text-3xl font-extrabold tracking-tight text-[#04474c]">
+                        GMK<span className="text-[#49c0c9]">-Eshop</span>
                     </Link>
+
 
                     {/* DESKTOP NAVIGATION */}
                     <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-gray-200 bg-white p-1 lg:flex">
@@ -107,8 +104,8 @@ const Header = () => {
                             }}
                             aria-label="Search products"
                             className={`transition ${searchOpen
-                                    ? "text-[#49c0c9]"
-                                    : "text-[#414141] hover:text-[#49c0c9]"
+                                ? "text-[#49c0c9]"
+                                : "text-[#414141] hover:text-[#49c0c9]"
                                 }`}
                         >
                             {searchOpen ? (
@@ -260,8 +257,8 @@ const Header = () => {
                 {/* MOBILE NAVIGATION */}
                 <div
                     className={`grid transition-all duration-300 ease-in-out lg:hidden ${menuOpen
-                            ? "grid-rows-[1fr] opacity-100"
-                            : "grid-rows-[0fr] opacity-0"
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                         }`}
                 >
                     <div className="overflow-hidden">

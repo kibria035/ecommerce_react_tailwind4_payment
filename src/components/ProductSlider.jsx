@@ -3,12 +3,20 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
-import { Star } from "lucide-react";
+import { Star, ShoppingBag, ArrowUpRight } from "lucide-react";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
 const ProductSlider = ({ products }) => {
+
+    const handleViewDetails = () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+        });
+    };
+
     return (
         <Swiper
             modules={[Pagination, Autoplay]}
@@ -49,43 +57,61 @@ const ProductSlider = ({ products }) => {
                 <SwiperSlide key={product._id}>
 
                     {/* Product Card */}
-                    <div className="group h-full overflow-hidden rounded-[12px] bg-white shadow-[0_5px_18px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#49c0c9]/40 hover:shadow-[0_15px_35px_rgba(4,71,76,0.12)]">
 
                         {/* Product Image */}
-                        <div className="h-[220px] overflow-hidden rounded-[10px] bg-[#d3d3d5] sm:h-[235px]">
-                            <Link to={`/product/${product._id}`}>
-
+                        <Link
+                            to={`/product/${product._id}`}
+                            onClick={handleViewDetails}
+                            className="relative block overflow-hidden bg-[#f0f8f8] p-5"
+                        >
+                            <div className="flex h-[220px] items-center justify-center sm:h-[235px]">
                                 <img
-                                    src={product.image?.[0]}
-                                    alt={product.name}
+                                    src={
+                                        Array.isArray(product.image)
+                                            ? product.image[0]
+                                            : product.image
+                                    }
+                                    alt={product.name || "Product"}
                                     loading="lazy"
-                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-110"
                                 />
+                            </div>
 
+                            {/* Category Badge */}
+                            <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#04474c] shadow-sm">
+                                {product.category}
+                            </span>
 
-                            </Link>
-
-
-                        </div>
+                            {/* Hover Icon */}
+                            <div className="absolute bottom-4 right-4 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-[#04474c] text-white opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                                <ArrowUpRight size={19} />
+                            </div>
+                        </Link>
 
                         {/* Product Details */}
-                        <div className="p-[10px]">
+                        <div className="flex flex-1 flex-col p-4">
 
-                            {/* Name */}
-                            <h3 className="truncate text-[13px] font-semibold text-[#41474b] sm:text-[14px]">
-                                {product.name}
-                            </h3>
+                            {/* Product Name */}
+                            <Link
+                                to={`/product/${product._id}`}
+                                onClick={handleViewDetails}
+                            >
+                                <h3 className="line-clamp-1 text-[14px] font-bold text-[#202b35] transition-colors duration-300 hover:text-[#04474c]">
+                                    {product.name}
+                                </h3>
+                            </Link>
 
                             {/* Price and Rating */}
-                            <div className="mt-2 flex items-center justify-between gap-2">
+                            <div className="mt-3 flex items-center justify-between gap-2">
 
-                                <p className="text-[13px] font-bold text-[#414141]">
+                                <p className="text-lg font-extrabold text-[#04474c]">
                                     ${Number(product.price).toFixed(2)}
                                 </p>
 
-                                <div className="flex shrink-0 items-center gap-1 text-[12px] font-medium text-[#414141]">
+                                <div className="flex shrink-0 items-center gap-1 rounded-full bg-[#e5f6f7] px-2.5 py-1 text-xs font-semibold text-[#04474c]">
                                     <Star
-                                        size={15}
+                                        size={13}
                                         fill="#49c0c9"
                                         stroke="#49c0c9"
                                     />
@@ -95,12 +121,21 @@ const ProductSlider = ({ products }) => {
                             </div>
 
                             {/* Description */}
-                            <p className="mt-2 line-clamp-2 min-h-[36px] text-[12px] leading-[17px] text-[#858585]">
+                            <p className="mt-3 line-clamp-2 min-h-[36px] text-xs leading-5 text-gray-500">
                                 {product.description}
                             </p>
 
-                        </div>
+                            {/* View Details Button */}
+                            <Link
+                                to={`/product/${product._id}`}
+                                onClick={handleViewDetails}
+                                className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-[#04474c] px-3 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#49c0c9] hover:shadow-md"
+                            >
+                                <ShoppingBag size={16} />
+                                View Details
+                            </Link>
 
+                        </div>
                     </div>
 
                 </SwiperSlide>
@@ -111,3 +146,4 @@ const ProductSlider = ({ products }) => {
 };
 
 export default ProductSlider;
+
