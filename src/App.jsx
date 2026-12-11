@@ -23,6 +23,17 @@ import Footer from "./components/Footer";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
+import DailySheraDealsPage from "./pages/DailySheraDealsPage";
+import DailyDetails from "./components/DailyDetails";
+import Wishlist from "./pages/Wishlist";
+import FlashSalePage from "./pages/FlashSalePage";
+import FlashDetails from "./pages/FlashDetails";
+import TopRankingPage from "./pages/TopRankingPage";
+import TopRankDetails from "./pages/TopRankDetails";
+import VoucherPage from "./pages/VoucherPage";
+
+
+
 
 const App = () => {
   return (
@@ -38,6 +49,7 @@ const App = () => {
         <Route path="/" element={<Home />} />
 
         <Route path="/collection" element={<Collection />} />
+
 
         <Route
           path="/product/:id"
@@ -60,6 +72,27 @@ const App = () => {
           element={<OrderPlace />}
         />
 
+        <Route
+          path="/daily-shera-deals"
+          element={<DailySheraDealsPage />}
+        />
+
+        <Route
+          path="/daily-details/:id"
+          element={<DailyDetails />}
+        />
+        <Route path="/flash-sale" element={<FlashSalePage />} />
+        <Route path="/flash-details/:id" element={<FlashDetails />} />
+        <Route path="/top-ranking" element={<TopRankingPage />} />
+        <Route path="/top-ranking-details/:id" element={<TopRankDetails />} />
+        <Route
+          path="/wishlist"
+          element={<Wishlist />}
+        />
+        <Route
+          path="/voucher"
+          element={<VoucherPage />}
+        />
         <Route path="/payment" element={<Payment />} />
 
         <Route path="/login" element={<Login />} />

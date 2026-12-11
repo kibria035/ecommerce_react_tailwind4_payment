@@ -1,6 +1,7 @@
 
-import React, { useContext, useMemo, useState } from "react";
+import React, { useContext, useEffect, useMemo, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { getWishlist } from "../utils/wishlist";
 
 import {
     Search,
@@ -8,11 +9,28 @@ import {
     UserRound,
     Menu,
     X,
+    Heart,
 } from "lucide-react";
 
 import { ShopContext } from "../context/ShopContext";
 
 const Header = () => {
+
+    const [wishlistCount, setWishlistCount] = useState(0);
+
+    useEffect(() => {
+        const updateWishlistCount = () => {
+            setWishlistCount(getWishlist().length);
+        };
+
+        updateWishlistCount();
+
+        window.addEventListener("wishlistUpdated", updateWishlistCount);
+
+        return () => {
+            window.removeEventListener("wishlistUpdated", updateWishlistCount);
+        };
+    }, []);
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
@@ -114,6 +132,26 @@ const Header = () => {
                                 <Search size={21} strokeWidth={2.5} />
                             )}
                         </button>
+
+
+                        {/* WISHLIST */}
+                        <Link
+                            to="/wishlist"
+                            onClick={handleClick}
+                            aria-label="Wishlist"
+                            className="relative text-[#414141] transition duration-300 hover:text-[#49c0c9]"
+                        >
+                            <Heart
+                                size={22}
+                                strokeWidth={2.4}
+                                className="transition-transform duration-300 hover:scale-110"
+                            />
+
+                            <span className="absolute -right-2 -top-3 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#49c0c9] px-1 text-[10px] font-bold text-white">
+                                {wishlistCount}
+                            </span>
+                        </Link>
+
 
                         {/* SHOPPING BAG */}
                         <Link
